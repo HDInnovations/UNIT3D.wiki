@@ -2,12 +2,12 @@
 All notable changes to this project will be documented here.
 
 
-## [1.0] - DATE HERE
-### Added
+#### [1.0] - DATE HERE
+##### Added
 - 
 
-### Changed
+##### Changed
 - 
 
-### Fixed
+##### Fixed
 - 
