@@ -1,4 +1,3 @@
-Welcome to the UNIT3D wiki!
 
 # Table Of Contents:
 
