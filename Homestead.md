@@ -35,13 +35,3 @@ databases:
 8. run `php artisan migrate:refresh --seed`
 9. visit <a href="http://unit3d.site">unit3d.site</a>
 10. Login u: `UNIT3D` p: `UNIT3D`
-
-<hr>
-
-## <a name="demo"></a> Demo
-
-URL: https://unit3d.org
-
-Username: UNIT3D
-
-Password: UNIT3D
