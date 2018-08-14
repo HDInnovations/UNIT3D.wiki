@@ -231,12 +231,17 @@ Prerequisites Example:
     unit3d-socket-io:unit3d-socket-io_01   RUNNING   pid 12828, uptime 0:00:10
     ```
     **Note:** type `exit` at the prompt to exit supervisorctl
+
+    Run: 
+    ```
+    sudo supervisorctl reload
+    ```
     
 
 Main:
-1. First grab the source-code and upload it to your web server. (If you have Git on your web server installed then clone it directly on your web server.)
-2. Open a terminal and SSH into your server.
-3. cd to the sites root directory
+1. Open a terminal and SSH into your server.
+2. Run `cd /var/www/html/`
+3. Run `git clone https://github.com/HDInnovations/UNIT3D`
 
 4. Run 
 ```
