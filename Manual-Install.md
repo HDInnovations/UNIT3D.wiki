@@ -237,8 +237,7 @@ Prerequisites Example:
     sudo supervisorctl reload
     ```
     
-
-Main:
+10. ## Main
 1. Open a terminal and SSH into your server.
 2. Run `cd /var/www/html/`
 3. Run `git clone https://github.com/HDInnovations/UNIT3D`
