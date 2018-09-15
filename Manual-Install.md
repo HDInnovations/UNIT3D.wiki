@@ -172,7 +172,42 @@ Prerequisites Example:
     sudo chown www-data /etc/letsencrypt -R
     ```
     
-9. ## Configure Supervisor
+9. ## Main
+    Open a terminal and SSH into your server.
+
+    Run `cd /var/www/html/`
+
+    Run `git clone https://github.com/HDInnovations/UNIT3D`
+
+    Run 
+    `sudo chown -R www-data: storage bootstrap public config && sudo find . -type d -exec chmod 0755 '{}' + -or -type f -exec chmod 0644 '{}' +`
+
+    Run `php -r "readfile('http://getcomposer.org/installer');" | sudo php -- --install-dir=/usr/bin/ --filename=composer`
+
+    Rename `.env.example` to `.env` and fill it with your APP, DB, REDIS and MAIL info.
+
+    Run `composer install && composer require predis/predis && npm install && npm install --save-dev socket.io-client && npm run dev` 
+
+    Edit `config/api-keys.php`, `config/app.php` and `config/other.php` (These house some basic settings. Be sure to visit the config manager from staff dashboard after up and running.)
+
+    `* * * * * php /path/to/artisan schedule:run >> /dev/null 2>&1` to crontab. 
+    `/path/to/artisan` becomes whatever directory you put the codebase on your server. 
+    Example `* * * * * php /var/www/html/artisan schedule:run >> /dev/null 2>&1`
+
+    Run `php artisan key:generate`
+
+    Run `php artisan migrate --seed`
+
+    Run `sudo chown -R www-data: storage bootstrap public config`
+
+    **Note:** 
+    If you recieve a error during `npm install` regarding `pngquant-bin@4.0.0` OR an error similar to `... binary         doesn't seem to work correctly` please run the following command 
+```
+wget -q -O /tmp/libpng12.deb http://mirrors.kernel.org/ubuntu/pool/main/libp/libpng/libpng12-0_1.2.54-1ubuntu1_amd64.deb && sudo dpkg -i /tmp/libpng12.deb && rm /tmp/libpng12.deb && npm install && npm run dev
+``` 
+then try `npm install` again.
+
+10. ## Configure Supervisor
 
     ```
     sudo nano /etc/supervisor/conf.d/unit3d.conf
@@ -236,60 +271,11 @@ Prerequisites Example:
     ```
     sudo supervisorctl reload
     ```
-    
-10. ## Main
-1. Open a terminal and SSH into your server.
-2. Run `cd /var/www/html/`
-3. Run `git clone https://github.com/HDInnovations/UNIT3D`
 
-4. Run 
-```
-sudo chown -R www-data: storage bootstrap public config && sudo find . -type d -exec chmod 0755 '{}' + -or -type f -exec chmod 0644 '{}' +
-```
+11. ## Enjoy
+    Go to your sites URL.
 
-5. Run 
-```
-php -r "readfile('http://getcomposer.org/installer');" | sudo php -- --install-dir=/usr/bin/ --filename=composer
-```
+    Login with the username `UNIT3D` and the password `UNIT3D`. 
+    **Note:** whatever you set in the `.env` if changed from defaults.
 
-6. Rename `.env.example` to `.env` and fill it with your APP, DB, REDIS and MAIL info.
-
-7. Run 
-```
-composer install && composer require predis/predis && npm install && npm install --save-dev socket.io-client && npm run dev
-``` 
-
-8. Edit `config/api-keys.php`, `config/app.php` and `config/other.php` (These house some basic settings. Be sure to visit the config manager from staff dashboard after up and running.)
-
-9. Add   `* * * * * php /path/to/artisan schedule:run >> /dev/null 2>&1` to crontab. 
-`/path/to/artisan` becomes whatever directory you put the codebase on your server. 
-Example `* * * * * php /var/www/html/artisan schedule:run >> /dev/null 2>&1`
-
-10. Run 
-```
-php artisan key:generate
-```
-
-11. Run 
-```
-php artisan migrate --seed
-```
-
-12. Run 
-```
-sudo chown -R www-data: storage bootstrap public config
-```
-
-13. Go to your sites URL.
-
-14. Login with the username `UNIT3D` and the password `UNIT3D`. 
-**Note:** whatever you set in the `.env` if changed from defaults.
-
-15. Enjoy using UNIT3D.
-
-**Note:** 
-If you recieve a error during `npm install` regarding `pngquant-bin@4.0.0` OR an error similar to `... binary doesn't seem to work correctly` please run the following command 
-```
-wget -q -O /tmp/libpng12.deb http://mirrors.kernel.org/ubuntu/pool/main/libp/libpng/libpng12-0_1.2.54-1ubuntu1_amd64.deb && sudo dpkg -i /tmp/libpng12.deb && rm /tmp/libpng12.deb && npm install && npm run dev
-``` 
-then try `npm install` again.
+    Enjoy using UNIT3D.
