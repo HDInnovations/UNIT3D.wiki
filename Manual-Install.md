@@ -219,6 +219,7 @@ then try `npm install` again.
     [program:unit3d-queue]
     process_name=%(program_name)s_%(process_num)02d
     command=php /var/www/html/artisan queue:work --sleep=3 --tries=3
+    startsecs = 0
     autostart=true
     autorestart=true
     user=www-data
@@ -248,7 +249,7 @@ then try `npm install` again.
     
     Run:
     ```
-    sudo supervisorctl reread && supervisorctl update
+    sudo supervisorctl reread && sudo supervisorctl update && sudo supervisorctl reload
     ```
     
     Make sure there running and all is good!
@@ -262,7 +263,6 @@ then try `npm install` again.
     ```
     unit3d-queue:unit3d-queue_00           RUNNING   pid 12838, uptime 0:00:10
     unit3d-queue:unit3d-queue_01           RUNNING   pid 12833, uptime 0:00:10
-    unit3d-socket-io:unit3d-socket-io_00   BACKOFF   Exited too quickly (process log may have details)
     unit3d-socket-io:unit3d-socket-io_01   RUNNING   pid 12828, uptime 0:00:10
     ```
     **Note:** type `exit` at the prompt to exit supervisorctl
