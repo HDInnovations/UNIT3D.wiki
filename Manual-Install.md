@@ -184,11 +184,11 @@ Prerequisites Example:
 
     Run `php -r "readfile('http://getcomposer.org/installer');" | sudo php -- --install-dir=/usr/bin/ --filename=composer`
 
-    Rename `.env.example` to `.env` and fill it with your APP, DB, REDIS and MAIL info.
+    Rename `.env.example` to `.env` and fill it with your APP, DB, REDIS, API KEYS and MAIL info.
 
-    Run `composer install && composer require predis/predis && npm install && npm install --save-dev socket.io-client && npm run dev` 
+    Run `composer install && composer require predis/predis && npm install && npm install --save-dev socket.io-client && npm run prod` 
 
-    Edit `config/api-keys.php`, `config/app.php` and `config/other.php` (These house some basic settings. Be sure to visit the config manager from staff dashboard after up and running.)
+    Edit `config/app.php` and `config/other.php` (These house some basic settings. Be sure to visit the config manager from staff dashboard after up and running.)
 
     `* * * * * php /path/to/artisan schedule:run >> /dev/null 2>&1` to crontab. 
     `/path/to/artisan` becomes whatever directory you put the codebase on your server. 
@@ -203,9 +203,8 @@ Prerequisites Example:
     **Note:** 
     If you recieve a error during `npm install` regarding `pngquant-bin@4.0.0` OR an error similar to `... binary         doesn't seem to work correctly` please run the following command 
 ```
-wget -q -O /tmp/libpng12.deb http://mirrors.kernel.org/ubuntu/pool/main/libp/libpng/libpng12-0_1.2.54-1ubuntu1_amd64.deb && sudo dpkg -i /tmp/libpng12.deb && rm /tmp/libpng12.deb && npm install && npm run dev
+wget -q -O /tmp/libpng12.deb http://mirrors.kernel.org/ubuntu/pool/main/libp/libpng/libpng12-0_1.2.54-1ubuntu1_amd64.deb && sudo dpkg -i /tmp/libpng12.deb && rm /tmp/libpng12.deb && npm install && npm run prod
 ``` 
-then try `npm install` again.
 
 10. ## Configure Supervisor
 
