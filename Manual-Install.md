@@ -149,7 +149,7 @@ Prerequisites Example:
     
     `? Enter the host of your Laravel authentication server.` = `http://your-domain.tld`
     
-    `? Will you be serving on http or https?` = `http` or `https`
+    `? Will you be serving on http or https?` = `https`
     
     `? Do you want to generate a client ID/Key for HTTP API?` = `Yes`
     
