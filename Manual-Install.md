@@ -124,11 +124,11 @@ Prerequisites Example:
 
     https://www.digitalocean.com/community/tutorials/how-to-secure-nginx-with-let-s-encrypt-on-ubuntu-16-04
     
-    **Note:** If you are using `ufw` or any other firewall you will need to `allow` port `6001` for the next step.
+    **Note:** If you are using `ufw` or any other firewall you will need to `allow` port `8443` for the next step.
     
     With `ufw` you can do this simply by running:
     ```
-    sudo ufw allow 6001
+    sudo ufw allow 8443
     ```
     
 8. ## Initialize Laravel Echo Server
@@ -143,7 +143,7 @@ Prerequisites Example:
     
     `? Do you want to run this server in development mode?` = `No` (Yes for debug or developement)
     
-    `? Which port would you like to serve from?` = `6001`
+    `? Which port would you like to serve from?` = `8443`
     
     `? Which database would you like to use to store presence channel members?` = `redis`
     
