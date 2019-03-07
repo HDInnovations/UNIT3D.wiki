@@ -41,7 +41,7 @@ Prerequisites Example:
 
     #### PHP
     ```
-    sudo apt-get install php-pear php7.2-curl php7.2-dev php7.2-gd php7.2-mbstring php7.2-zip php7.2-mysql php7.2-xml php7.2-fpm php7.2-intl
+    sudo apt-get install php-pear php7.3-curl php7.3-dev php7.3-gd php7.3-mbstring php7.3-zip php7.3-mysql php7.3-xml php7.3-fpm php7.3-intl
     ```
     
     #### NodeJS and NPM
@@ -58,7 +58,7 @@ Prerequisites Example:
 4. ## Configure PHP
 
     ```
-    sudo nano /etc/php/7.2/fpm/php.ini
+    sudo nano /etc/php/7.3/fpm/php.ini
     ```
 
     FIND
@@ -74,7 +74,7 @@ Prerequisites Example:
 
 	Now restart php-fpm
     ```
-    sudo systemctl restart php7.2-fpm
+    sudo systemctl restart php7.3-fpm
     ```
     
  5. ## Install MySQL
@@ -128,7 +128,7 @@ Prerequisites Example:
     
     With `ufw` you can do this simply by running:
     ```
-    sudo ufw allow 8443
+    sudo ufw allow 8443 && sudo ufw allow ssh && sudo ufw enable
     ```
     
 8. ## Initialize Laravel Echo Server
