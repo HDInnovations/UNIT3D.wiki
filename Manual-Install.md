@@ -188,8 +188,7 @@ Prerequisites Example:
 
     Run `composer install && composer require predis/predis && npm install && npm install --save-dev socket.io-client && npm run prod` 
 
-    Edit `config/app.php` and `config/other.php` (These house some basic settings. Be sure to visit the config manager from staff dashboard after up and running.)
-
+    Setup your CRON `crontab -e`
     `* * * * * php /path/to/artisan schedule:run >> /dev/null 2>&1` to crontab. 
     `/path/to/artisan` becomes whatever directory you put the codebase on your server. 
     Example `* * * * * php /var/www/html/artisan schedule:run >> /dev/null 2>&1`
@@ -276,5 +275,7 @@ wget -q -O /tmp/libpng12.deb http://mirrors.kernel.org/ubuntu/pool/main/libp/lib
 
     Login with the username `UNIT3D` and the password `UNIT3D`. 
     **Note:** whatever you set in the `.env` if changed from defaults.
+
+    Edit `config/app.php` and `config/other.php` (These house some basic settings. Be sure to visit the config manager from staff dashboard after up and running and review everything!)
 
     Enjoy using UNIT3D.
