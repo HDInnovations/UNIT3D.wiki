@@ -101,7 +101,18 @@ Prerequisites Example:
 
     index index.html index.htm index.php;
 
-    server_name example.com;
+    server_name yourdomain.com;
+
+    location ~* .(jpg|jpeg|png|gif|ico|svg)$ {
+        expires 365d;
+    }
+
+    location ~ .(gif|png|jpg|jpeg|svg|css|js|ico)$ {
+        valid_referers none blocked yourdomain.com www.yourdomain.com;
+        if ($invalid_referer) {
+            return   403;
+        }
+    }
 
     location / {
         try_files $uri $uri/ /index.php$is_args$args;
@@ -109,7 +120,7 @@ Prerequisites Example:
 
     location ~ \.php$ {
        include snippets/fastcgi-php.conf;
-       fastcgi_pass unix:/var/run/php/php7.2-fpm.sock;
+       fastcgi_pass unix:/var/run/php/php7.3-fpm.sock;
     }
     }
     ```
@@ -131,48 +142,7 @@ Prerequisites Example:
     sudo ufw allow 8443 && sudo ufw allow ssh && sudo ufw enable
     ```
     
-8. ## Initialize Laravel Echo Server
-    Run:
-    ```
-    laravel-echo-server init
-    ```
-    The cli tool will help you setup a laravel-echo-server.json file in the root directory of your project. 
-    
-    This file will be loaded by the server during start up. You may edit this file later on to manage the configuration 
-    of your server.
-    
-    `? Do you want to run this server in development mode?` = `No` (Yes for debug or developement)
-    
-    `? Which port would you like to serve from?` = `8443`
-    
-    `? Which database would you like to use to store presence channel members?` = `redis`
-    
-    `? Enter the host of your Laravel authentication server.` = `http://your-domain.tld`
-    
-    `? Will you be serving on http or https?` = `https`
-    
-    `? Do you want to generate a client ID/Key for HTTP API?` = `Yes`
-    
-    `? Do you want to setup cross domain access to the API?` = `No`
-    
-    #### You should see something like the following
-    ```
-    appId: 73e82e6e1122cb58
-    key: 95eacbe008a722b247653afba0247c44
-    Configuration file saved. Run laravel-echo-server start to run server.
-    ```
-    #### Note: DO NOT Run the start command !!!
-    The server should start automatically after loaded into Supervisor in the next section.
-    
-    **Note:** If you are using SSL **(HTTPS)**, you will want to make sure that the certificate files are readable by 
-     the user running the echo server.
-        
-    For example if you are using `LetsEncrypt` for SSL, you may need to run a command like:
-    ```
-    sudo chown www-data /etc/letsencrypt -R
-    ```
-    
-9. ## Main
+8. ## Main
     Open a terminal and SSH into your server.
 
     Run `cd /var/www/html/`
@@ -205,6 +175,47 @@ Prerequisites Example:
 wget -q -O /tmp/libpng12.deb http://mirrors.kernel.org/ubuntu/pool/main/libp/libpng/libpng12-0_1.2.54-1ubuntu1_amd64.deb && sudo dpkg -i /tmp/libpng12.deb && rm /tmp/libpng12.deb && npm install && npm run prod
 ``` 
 
+9. ## Initialize Laravel Echo Server
+    Run:
+    ```
+    laravel-echo-server init
+    ```
+    The cli tool will help you setup a laravel-echo-server.json file in the root directory of your project (/var/www/html/). 
+    
+    This file will be loaded by the server during start up. You may edit this file later on to manage the configuration 
+    of your server.
+    
+    `? Do you want to run this server in development mode?` = `No` (Yes for debug or developement)
+    
+    `? Which port would you like to serve from?` = `8443`
+    
+    `? Which database would you like to use to store presence channel members?` = `redis`
+    
+    `? Enter the host of your Laravel authentication server.` = `https://yourdomain.com`
+    
+    `? Will you be serving on http or https?` = `https`
+    
+    `? Do you want to generate a client ID/Key for HTTP API?` = `Yes`
+    
+    `? Do you want to setup cross domain access to the API?` = `No`
+    
+    #### You should see something like the following
+    ```
+    appId: 73e82e6e1122cb58
+    key: 95eacbe008a722b247653afba0247c44
+    Configuration file saved. Run laravel-echo-server start to run server.
+    ```
+    #### Note: DO NOT Run the start command !!!
+    The server should start automatically after loaded into Supervisor in the next section.
+    
+    **Note:** If you are using SSL **(HTTPS)**, you will want to make sure that the certificate files are readable by 
+     the user running the echo server.
+        
+    For example if you are using `LetsEncrypt` for SSL, you may need to run a command like:
+    ```
+    sudo chown www-data /etc/letsencrypt -R
+    ```
+
 10. ## Configure Supervisor
 
     ```
@@ -234,8 +245,7 @@ wget -q -O /tmp/libpng12.deb http://mirrors.kernel.org/ubuntu/pool/main/libp/lib
     
     **Notes:** 
     
-    `command=php /var/www/html ...` change this to the absolute path to the root of your site files where the `artisan` 
-    file resides.
+    `command=php /var/www/html ...` change this to the absolute path to the root of your site files where the `artisan` file resides.
     
     `user=www-data` you will probably want to change to something like your web server be it `apache` or `www-data`
     
