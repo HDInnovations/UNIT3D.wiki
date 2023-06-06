@@ -2,7 +2,7 @@
 
 ---
 
-UNIT3D is offering a new `{JSON:API}`. This API is in its early stages but will be the start of something great. If you haven't already head over to your profile. Click Settings. Go to Security and then click the API Token tab. Set a new token.
+UNIT3D is offering a new `{JSON:API}`. If you haven't already head over to your profile. Hover Settings nav and click API Key. From there you can generate or reset your API Key.
 
 ## API Authentication
 
