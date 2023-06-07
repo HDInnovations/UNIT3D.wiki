@@ -44,74 +44,124 @@ There are several ways of passing the API token to UNIT3D. We'll discuss each of
 
 ## API Endpoints
 
-### Upload
+### Upload a Torrent
 
-```
-https://unit3d.site/api/torrents/upload?api_token=YOURTOKENHERE
-```
+Endpoint: POST `/api/torrents/upload`
 
-| Key              | Value  | Description
-|------------------|--------|-------------
-| torrent          | file   | TORRENT FILE
-| nfo              | file   | NFO FILE
-| name             | string | TORRENT NAME
-| description      | string | TORRENT DESCRIPTION
-| mediainfo        | string | MEDIA INFO DUMP
-| bdinfo           | string | BDINFO QUICK SUMMARY
-| category_id      | int    | CATEGORY ID
-| type_id          | int    | TYPE ID
-| resolution_id    | int    | RESOLUTION ID
-| region_id        | int    | REGION ID
-| distributor_id   | int    | DISTTRIBUTOR ID
-| season_number    | int    | SEASON NUMBER (TV ONLY)
-| episode_number   | int    | EPISODE NUMBER (TV ONLY)
-| user_id          | int    | YOUR USER ID
-| tmdb             | int    | TMDB ID
-| imdb             | int    | IMDB ID
-| tvdb             | int    | TVDB ID
-| mal              | int    | MAL ID
-| igdb             | int    | IGBD ID (GAME ONLY)
-| anonymous        | int    | ANONYMOUS UPLOAD?
-| stream           | int    | STREAM OPTIMIZED UPLOAD?
-| sd               | int    | SD UPLOAD?
-| personal_release | int    | PERSONAL RELEASE UPLOAD?
-| internal         | int    | INTERNAL UPLOAD? (STAFF + INTERNAL OPTION ONLY)
-| featured         | int    | FEATURED? (STAFF + INTERNAL OPTION ONLY)
-| free             | int    | FREELEECH? (STAFF + INTERNAL OPTION ONLY)
-| doubleup         | int    | DOUBLE UPLOAD? (STAFF + INTERNAL OPTION ONLY)
-| sticky           | int    | STICKY UPLOAD? (STAFF + INTERNAL OPTION ONLY)
+Parameters:
 
-### All Torrents (25 Per Page Default)
+| Parameter          | Type   | Description
+|--------------------|--------|-------------
+| `torrent`          | file   | .torrent file
+| `nfo`              | file   | .nfo file
+| `name`             | string | Torrent name
+| `description`      | string | Torrent description
+| `mediainfo`        | string | MediaInfo text output
+| `bdinfo`           | string | BDInfo quick summary output
+| `category_id`      | int    | Category ID
+| `type_id`          | int    | Type ID
+| `resolution_id`    | int    | Resolution ID
+| `region_id`        | int    | Region ID
+| `distributor_id`   | int    | Distributor ID
+| `season_number`    | int    | Season number (TV only)
+| `episode_number`   | int    | Episode number (TV only)
+| `tmdb`             | int    | TMDB ID
+| `imdb`             | int    | IMDB ID
+| `tvdb`             | int    | TVDB ID
+| `mal`              | int    | MAL ID
+| `igdb`             | int    | IGBD ID (Games only)
+| `anonymous`        | bool   | Should the uploader's username be hidden?
+| `stream`           | bool   | Is the torrent's content stream-optimised?
+| `sd`               | bool   | Is the torrent's content standard definition?
+| `personal_release` | bool   | Is the torrent's content created by the uploader?
+| `internal`*        | bool   | Is the torrent an internal release?
+| `featured`*        | bool   | Should the torrent be featured on the front page?
+| `free`*            | int    | Percentage (0-100) of the torrent's size that is free to leech
+| `fl_until`*        | int    | Number of days the torrent should offer freeleech
+| `doubleup`*        | bool   | Should the torrent offer double upload?
+| `du_until`*        | int    | Number of days the torrent should offer double upload
+| `sticky`*          | bool   | Should the torrent be stickied on the torrent index?
 
-Example 1
+*Only available to staff and internal users.
 
-```
-https://unit3d.site/api/torrents?api_token=YOURTOKENHERE
-```
+### Fetch a Torrent
 
-Example 2 (100 Per Page)
+Endpoint: GET `/api/torrents/:id`
 
-```
-https://unit3d.site/api/torrents?perPage=100&api_token=YOURTOKENHERE
-```
-
-
-
-### Specific Torrent By ID
-
-Example 1
+Example:
 
 ```
 https://unit3d.site/api/torrents/39765?api_token=YOURTOKENHERE
 ```
 
-### Filtering Torrents (Can Use All Filters Available On Site)
+### Fetch All Torrents
 
-Available Filters:
-`name`, `description`, `media info`, `bdinfo`, `uploader`, `keywords`, `startYear`, `endYear`, `categories`, `types`, `resolutions`, `genres`, `tmdbId`, `imdbId`, `tvdbId`, `malId`, `playlistId`, `collectionId`, `free`, `doubleup`, `featured`, `stream`, `sd`, `highspeed`, `internal`, `personalRelease`, `alive`, `dying`, `dead`, `fileName`, `seasonNumber`, `episodeNumber`, `perPage`
+Endpoint: GET `/api/torrents`
 
-Example 1
+Optional Parameters:
+
+| Parameter          | Type   | Description
+|--------------------|--------|-------------
+| `perPage`          | int    | Amount of results to return per page (default: 25)
+
+Example 1:
 
 ```
-https://united.site/api/torrents/filter?tmdbId=475557&categories[]=1&api_token=YOURTOKENHERE
+https://unit3d.site/api/torrents/api_token=YOURTOKENHERE
+```
+
+Example 2:
+
+```
+https://unit3d.site/api/torrents/perPage=100&api_token=YOURTOKENHERE
+```
+
+### Filter Torrents
+
+Endpoint: GET `/api/torrents/filter`
+
+Optional Parameters:
+
+| Parameter          | Type   | Description
+|--------------------|--------|-------------
+| `perPage`          | int    | Amount of results to return per page (default: 25)
+| `sortField`        | string | Field to sort by
+| `sortDirection`    | string | Direction to sort the results. One of: `asc` (Ascending), `desc` (Descending) (default: `asc`)
+| `name`             | string | Filter by the torrent's name
+| `description`      | string | Filter by the torrent's description
+| `mediainfo`        | string | Filter by the torrent's MediaInfo
+| `bdinfo`           | string | Filter by the torrent's BDInfo
+| `uploader`         | string | Filter by the torrent uploader's username
+| `keywords`         | string | Filter by any of the torrent's keywords (Multiple keywords can be comma-separated) 
+| `startYear`        | int    | Return only torrents whose content was released after or in the given year
+| `endYear`          | int    | Return only torrents whose content was released before or in the given year
+| `categories`       | int[]  | Filter by the torrent's category
+| `types`            | int[]  | Filter by the torrent's type
+| `resolutions`      | int[]  | Filter by the torrent's resolution
+| `genres`           | int[]  | Filter by the torrent's genre
+| `tmdbId`           | int    | Filter by the torrent's TMDB ID
+| `imdbId`           | int    | Filter by the torrent's IMDB ID
+| `tvdbId`           | int    | Filter by the torrent's TVDB ID
+| `malId`            | int    | Filter by the torrent's MAL ID
+| `playlistId`       | int    | Return only torrents within the playlist of the given ID
+| `collectionId`     | int    | Return only torrents within the collection of the given ID
+| `free`             | int    | Filter by the torrent's freeleech discount (0-100)
+| `doubleup`         | bool   | Filter by if the torrent offers double upload
+| `featured`         | bool   | Filter by if the torrent is featured on the front page
+| `stream`           | bool   | Filter by if the torrent's content is stream-optimised
+| `sd`               | bool   | Filter by if the torrent's content is standard definition
+| `highspeed`        | bool   | Filter by if the torrent has seeders whose IP address has been registered as a seedbox
+| `internal`         | bool   | Filter by if the torrent is an internal release
+| `personalRelease`  | bool   | Filter by if the torrent's content is created by the uploader
+| `alive`            | bool   | Filter by if the torrent has 1 or more seeders
+| `dying`            | bool   | Filter by if the torrent has 1 seeder and has been downloaded more than 3 times
+| `dead`             | bool   | Filter by if the torrent has 0 seeders
+| `file_name`        | string | Filter by the name of a file within a torrent
+| `seasonNumber`     | int    | Filter by the torrent's season number
+| `episodeNumber`    | int    | Filter by the torrent's episode number
+
+Example:
+
+```
+https://unit3d.site/api/torrents/filter?tmdbId=475557&categories[]=1&api_token=YOURTOKENHERE
 ```
