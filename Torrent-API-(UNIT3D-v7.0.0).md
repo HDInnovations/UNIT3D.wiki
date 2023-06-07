@@ -6,11 +6,11 @@ UNIT3D is offering a new `{JSON:API}`. If you haven't already head over to your 
 
 ### Passing Tokens In Requests
 
-There are several ways of passing the API token to Blutopia. We'll discuss each of these approaches while using the Guzzle HTTP library to demonstrate their usage. You may choose any of these approaches based on your needs to communicate with our API.
+There are several ways of passing the API token to UNIT3D. We'll discuss each of these approaches while using the Guzzle HTTP library to demonstrate their usage. You may choose any of these approaches based on your needs to communicate with our API.
 
 ### Query String
 
-Blutopia's API consumers may specify their token as an `api_token` query string value:
+UNIT3D's API consumers may specify their token as an `api_token` query string value:
 
 ```
 $response = $client->request('GET', '/api/torrents?api_token=YOURTOKENHERE);
@@ -18,7 +18,7 @@ $response = $client->request('GET', '/api/torrents?api_token=YOURTOKENHERE);
 
 ### Request Payload
 
-Blutopia's API consumers may include their API token in the request's form parameters as an `api_token`:
+UNIT3D's API consumers may include their API token in the request's form parameters as an `api_token`:
 
 ```
 $response = $client->request('POST', '/api/torrents', [
@@ -32,7 +32,7 @@ $response = $client->request('POST', '/api/torrents', [
 ```
 
 ### Bearer Token
-Blutopia's API consumers may provide their API token as a `Bearer` token in the `Authorization` header of the request:
+UNIT3D's API consumers may provide their API token as a `Bearer` token in the `Authorization` header of the request:
 
 ```
 $response = $client->request('POST', '/api/torrents', [
