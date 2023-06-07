@@ -1,12 +1,8 @@
 ## Introduction
 
----
-
 UNIT3D is offering a new `{JSON:API}`. If you haven't already head over to your profile. Hover Settings nav and click API Key. From there you can generate or reset your API Key.
 
 ## API Authentication
-
----
 
 ### Passing Tokens In Requests
 
@@ -48,8 +44,6 @@ $response = $client->request('POST', '/api/torrents', [
 ```
 
 ## API Endpoints
-
----
 
 ### Upload
 
