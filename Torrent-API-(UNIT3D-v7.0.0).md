@@ -101,26 +101,14 @@ Example:
 https://unit3d.site/api/torrents/39765?api_token=YOURTOKENHERE
 ```
 
-### Fetch All Torrents
+### Fetch Torrents Index (Latest 25 Torrents)
 
 Endpoint: GET `/api/torrents`
 
-Optional Parameters:
-
-| Parameter          | Type   | Description
-|--------------------|--------|-------------
-| `perPage`          | int    | Amount of results to return per page (default: 25)
-
-Example 1:
+Example:
 
 ```
 https://unit3d.site/api/torrents/api_token=YOURTOKENHERE
-```
-
-Example 2:
-
-```
-https://unit3d.site/api/torrents/perPage=100&api_token=YOURTOKENHERE
 ```
 
 ### Filter Torrents
