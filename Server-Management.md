@@ -44,3 +44,24 @@ If SCSS or JS changes are made, all that's needed is:
 sudo npx mix -p
 ```
 
+### When the domain is changed
+
+```sh
+# Update the domain in environment variables: `APP_URL` and `MIX_ECHO_ADDRESS`
+sudo nano ./.env
+
+# Refresh the TLS certificate:
+certbot --redirect --nginx -n --agree-tos --email=sysop@yourdomain.tld -d yourdomain.tld -d www.yourdomain.tld --rsa-key-size 2048
+
+# Update all the domains listed in the websocket configuration to the new domain
+sudo nano ./laravel-echo-server.json
+
+# Restart the chatbox server
+sudo supervisorctl reload
+
+# Compile static assets
+sudo npx mix -p
+```
+
+
+
