@@ -106,14 +106,13 @@ e.g., `prod-site-backup.sql`.
 
 ### MySQL Data Importation
 
-To import your database dump into MySQL within the Docker environment, use:
+To import your database dump into MySQL within the local environment, use:
 
 ```bash
 ./vendor/bin/sail mysql -u root -p unit3d < prod-site-backup.sql
 ```
 
-**Note**: For better compatibility, ensure the APP_KEY value in the `.env` file matches the one your deployment
-environment.
+**Note**: For this to work properly you must set the APP_KEY value in your local `.env` file to match you prod APP_KEY value.
 
 ## Step 8: Application Cache Configuration
 
@@ -122,6 +121,10 @@ Optimize the application's performance by setting up the cache:
 ```bash
 sail artisan set:all_cache
 ```
+
+## Step 9: Visit Local Instance
+
+Open your browser and visit `localhost`. Enjoy!
 
 ## Additional Notes
 
@@ -132,7 +135,7 @@ sail artisan set:all_cache
 
 This section outlines commands for managing and interacting with UNIT3D using Laravel Sail.
 
-#### Docker Management
+#### Sail Management
 
 - **Start Environment**:
   ```bash
