@@ -50,21 +50,6 @@ fundamental for establishing and managing the Dockerized development environment
 sudo pacman -S docker docker-compose
 ```
 
-### Installing Sail
-
-Install Sail from the [AUR](https://wiki.archlinux.org/title/Arch_User_Repository) or with an [AUR helper](https://wiki.archlinux.org/title/AUR_helpers), e.g:
-
-```bash
-yay -S sail
-```
-
-Once installed, start and enable the Docker service:
-
-```bash 
-sudo systemctl start docker
-sudo systemctl enable docker
-```
-
 ## Step 1: Clone the Repository
 
 Firstly, clone the UNIT3D repository to your local environment. Move to your chosen workspace directory:
@@ -79,9 +64,19 @@ Then, clone the repository with the following command:
 git clone git@github.com:HDInnovations/UNIT3D-Community-Edition.git
 ```
 
+### Switch to Branch 7.x.x
+
+Before starting Docker, switch to the `7.x.x` branch:
+
+```bash
+git checkout 7.x.x
+```
+
 ## Step 2: Docker Environment Initialization
 
 Switch to the project's root directory:
+
+
 
 ```bash
 cd ~/PhpstormProjects/UNIT3D-Community-Edition
