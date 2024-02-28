@@ -1,5 +1,7 @@
 # UNIT3D v7.x.x on MacOS with Laravel Sail and PhpStorm
 
+_A guide by HDVinnie_
+
 This guide is designed for setting up UNIT3D, a Laravel application, leveraging Laravel Sail on MacOS.
 
 **Warning**: This setup guide is intended for local development environments only and is not suitable for production
