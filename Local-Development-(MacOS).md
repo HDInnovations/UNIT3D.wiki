@@ -30,7 +30,7 @@ For local development, it's common to use HTTP instead of HTTPS. To prevent mixe
       from blocking content that doesn't meet the HTTPS security requirements.
 
     ```php
-    'enable' => env('CSP_ENABLED', true),
+    'enable' => env('CSP_ENABLED', false),
     ```
 
 ## Prerequisites
