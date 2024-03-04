@@ -62,6 +62,37 @@ sudo supervisorctl reload
 # Compile static assets
 sudo npx mix -p
 ```
+Sure, here's a brief documentation of the fixes:
 
+## Permission Issues with Node Modules Executables
+
+While working with Node.js projects, you may encounter permission issues with executables in the `node_modules` directory. This is often due to incorrect file permissions.
+
+### Symptoms
+
+You may see errors like these when running your scripts:
+
+```
+/bin/bash: line 1: /var/www/html/node_modules/.bin/vite: Permission denied
+```
+
+```
+Error: The service was stopped: spawn /var/www/html/node_modules/@esbuild/linux-x64/bin/esbuild EACCES
+```
+
+### Solution
+
+The solution is to change the permissions of the problematic executable file. You can do this using the `chmod` command with root privileges, which can be achieved using `sudo`.
+
+Here are the commands you would use to fix the permissions for the `vite` and `esbuild` executables:
+
+```bash
+sudo chmod +x /var/www/html/node_modules/.bin/vite
+sudo chmod +x /var/www/html/node_modules/@esbuild/linux-x64/bin/esbuild
+```
+
+These commands add execute permissions (`+x`) for the specified files.
+
+After running these commands, you should be able to run your scripts without encountering the permission issues.
 
 
