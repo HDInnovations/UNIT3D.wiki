@@ -82,6 +82,7 @@ Parameters:
 | `sd`               | bool   | Is the torrent's content standard definition?
 | `personal_release` | bool   | Is the torrent's content created by the uploader?
 | `internal`*        | bool   | Is the torrent an internal release?
+| `refundable`*      | bool   | Is the torrent refundable?
 | `featured`*        | bool   | Should the torrent be featured on the front page?
 | `free`*            | int    | Percentage (0-100) of the torrent's size that is free to leech
 | `fl_until`*        | int    | Number of days the torrent should offer freeleech
@@ -143,6 +144,7 @@ Optional Parameters:
 | `free`             | int    | Filter by the torrent's freeleech discount (0-100)
 | `doubleup`         | bool   | Filter by if the torrent offers double upload
 | `featured`         | bool   | Filter by if the torrent is featured on the front page
+| `refundable`       | bool   | Filter by if the torrent is refundable
 | `stream`           | bool   | Filter by if the torrent's content is stream-optimised
 | `sd`               | bool   | Filter by if the torrent's content is standard definition
 | `highspeed`        | bool   | Filter by if the torrent has seeders whose IP address has been registered as a seedbox
