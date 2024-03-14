@@ -109,7 +109,7 @@ Endpoint: GET `/api/torrents`
 Example:
 
 ```
-https://unit3d.site/api/torrents/api_token=YOURTOKENHERE
+https://unit3d.site/api/torrents?api_token=YOURTOKENHERE
 ```
 
 ### Filter Torrents
