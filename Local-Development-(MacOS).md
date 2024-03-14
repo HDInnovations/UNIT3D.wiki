@@ -1,4 +1,4 @@
-# UNIT3D v7.x.x on MacOS with Laravel Sail and PhpStorm
+# UNIT3D v8.x.x on MacOS with Laravel Sail and PhpStorm
 
 _A guide by HDVinnie_
 
@@ -78,14 +78,14 @@ Initialize the Docker environment using Laravel Sail:
 ./vendor/bin/sail composer install
 ```
 
-## Step 5: NPM Dependency Install and Compile Assets
+## Step 5: Bun Dependency Install and Compile Assets
 
 ```bash
-./vendor/bin/sail npm install 
+./vendor/bin/sail bun install 
 ```
 
 ```bash
-./vendor/bin/sail npx mix -p
+./vendor/bin/sail bun run build
 ```
 
 ## Step 6: Database Migrations and Seeders
@@ -199,15 +199,15 @@ This section outlines commands for managing and interacting with UNIT3D using La
 
 #### NPM and Assets
 
-- **Install NPM Dependencies**:
+- **Install Bun Dependencies**:
   ```bash
-  ./vendor/bin/sail npm install
+  ./vendor/bin/sail bun install
   ```
   Installs Node.js dependencies.
 
 - **Compile Assets**:
   ```bash
-  ./vendor/bin/sail npx mix -p
+  ./vendor/bin/sail bun run build
   ```
   Compiles CSS and JavaScript assets.
 
