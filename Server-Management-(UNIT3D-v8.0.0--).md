@@ -23,7 +23,7 @@ sudo find /var/www/html -type f -exec chmod 664 {} \;
 sudo find /var/www/html -type d -exec chmod 775 {} \;
 sudo chgrp -R www-data storage bootstrap/cache
 sudo chmod -R ug+rwx storage bootstrap/cache
-sudo rm -rf node_modules && sudo npm cache clean --force && sudo npm install && sudo npx mix -p
+sudo rm -rf node_modules && bun install && bun run build
 ```
 
 ### When code is changed
@@ -41,7 +41,7 @@ sudo php artisan set:all_cache && sudo systemctl restart php8.3-fpm && sudo php 
 If SCSS or JS changes are made, all that's needed is:
 
 ```sh
-sudo npx mix -p
+bun run build
 ```
 
 ### When the domain is changed
@@ -60,59 +60,5 @@ sudo nano ./laravel-echo-server.json
 sudo supervisorctl reload
 
 # Compile static assets
-sudo npx mix -p
+bun run build
 ```
-## Node.js Executable Permission Issues
-
-Encountering permission problems within the `node_modules` directory is common in Node.js projects, often stemming from improper file permissions.
-
-### Correct Approach
-
-1. **Clean Environment**: Eradicate existing node modules and clear npm cache:
-
-    ```bash
-    sudo rm -rf node_modules && sudo npm cache clean --force
-    ```
-
-2. **Dependency Installation**: Utilize `bun` for installing dependencies:
-
-    ```bash
-    bun install
-    ```
-
-3. **Project Build**: Execute build with `bun`:
-
-    ```bash
-    bun run build
-    ```
-
-This method rectifies permission issues by refreshing the project's dependencies securely, circumventing the need for direct file permission alterations.
-
-### Incorrect Method (Updated)
-
-Changing executable file permissions directly, via:
-
-```bash
-sudo chmod +x /var/www/html/node_modules/.bin/vite
-sudo chmod +x /var/www/html/node_modules/@esbuild/linux-x64/bin/esbuild
-```
-
-is now advised against due to potential security vulnerabilities it introduces by granting executable permissions indiscriminately.
-
-### Symptoms
-
-Errors such as:
-
-```
-/bin/bash: line 1: /var/www/html/node_modules/.bin/vite: Permission denied
-```
-
-```
-Error: The service was stopped: spawn /var/www/html/node_modules/@esbuild/linux-x64/bin/esbuild EACCES
-```
-
-indicate permission issues.
-
-### Recommendation
-
-Address permission problems through appropriate dependency management and configuration settings rather than direct file permission changes.
