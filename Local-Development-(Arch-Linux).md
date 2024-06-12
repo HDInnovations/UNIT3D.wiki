@@ -1,4 +1,4 @@
-# UNIT3D v7.x.x on Arch Linux with Laravel Sail and PhpStorm
+# UNIT3D v8.x.x on Arch Linux with Laravel Sail and PhpStorm
 _A guide by EkoNesLeg_
 
 This guide is designed for setting up UNIT3D, a Laravel application, leveraging Laravel Sail on Arch
@@ -12,30 +12,16 @@ deployment.
 
 For local development, it's common to use HTTP instead of HTTPS. To prevent mixed content issues, follow these steps:
 
-1. **Modify the `.env` Config:**
-    - Open your `.env` file located in the root directory of your UNIT3D project.
-    - Find the `SESSION_SECURE_COOKIE` setting and change its value to `false`. This action disables secure cookies,
-      which are otherwise required for HTTPS.
+1.  **Modify the `.env` Config:**
+    -   Open your `.env` file located in the root directory of your UNIT3D project.
+    -   Add/modify the following environment variables.
 
-    ```dotenv
-    SESSION_SECURE_COOKIE=false
-    ```
+        ```dotenv
+        SESSION_SECURE_COOKIE=false # Disables secure cookies
+        CSP_ENABLED=false           # Disables Content Security Policy
+        HSTS_ENABLED=false          # Disables Strict Transport Security
+        ```
 
-2. **Adjust the Secure Headers in `config/secure-headers.php`:**
-    - Navigate to the `config` directory and open the `secure-headers.php` file.
-    - To disable the `Strict-Transport-Security` header, locate the `hsts` setting and change its value to `false`.
-
-    ```php
-    'hsts' => false,
-    ```
-
-    - Next, locate the Content Security Policy (CSP) configuration to adjust it for HTTP. Disable the CSP to prevent it
-      from blocking content that doesn't meet the HTTPS security requirements.
-
-    ```php
-    'enable' => env('CSP_ENABLED', false),
-    ```
-    
 ## Prerequisites
 
 
@@ -74,12 +60,12 @@ Switch to the project's root directory:
 cd ~/PhpstormProjects/UNIT3D-Community-Edition
 ```
 
-### Switch to Branch 7.x.x
+### Switch to Branch 8.x.x
 
-Before starting Docker, switch to the `7.x.x` branch:
+Before starting Docker, switch to the `8.x.x` branch:
 
 ```bash
-git checkout 7.x.x
+git checkout 8.x.x
 ```
 
 Initialize the Docker environment using Laravel Sail:
@@ -130,13 +116,14 @@ environment.
 Within the Docker environment, manage Node.js dependencies and compile assets:
 
 ```bash
-./vendor/bin/sail npm install
+./vendor/bin/sail bun install
+./vendor/bin/sail bun run build
 ```
 
 For refreshing the Node.js environment, if necessary:
 
 ```bash
-./vendor/bin/sail rm -rf node_modules && npm cache clean --force && npm install && npx mix -p
+./vendor/bin/sail rm -rf node_modules && bun pm cache rm && bun install && bun run build
 ```
 
 ## Step 7: Application Cache Configuration
@@ -228,13 +215,13 @@ This section outlines commands for managing and interacting with UNIT3D using La
 
 - **Install NPM Dependencies**:
   ```bash
-  ./vendor/bin/sail npm install
+  ./vendor/bin/sail bun install
   ```
   Installs Node.js dependencies.
 
 - **Compile Assets**:
   ```bash
-  ./vendor/bin/sail npx mix -p
+  ./vendor/bin/sail bun run build
   ```
   Compiles CSS and JavaScript assets.
 
