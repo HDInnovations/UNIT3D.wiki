@@ -17,6 +17,7 @@ For local development, it's common to use HTTP instead of HTTPS. To prevent mixe
     -   Add/modify the following environment variables.
 
         ```dotenv
+        DB_USERNAME=unit3d          # The username can be anything except `root`
         SESSION_SECURE_COOKIE=false # Disables secure cookies
         CSP_ENABLED=false           # Disables Content Security Policy
         HSTS_ENABLED=false          # Disables Strict Transport Security
