@@ -83,7 +83,17 @@ Verify Composer's presence on your system. Within the project folder, install PH
 ./vendor/bin/sail composer install
 ```
 
-## Step 4: Database Migrations and Seeders
+## Step 4: App Key Generation
+
+Generate a new `APP_KEY` in the `.env` file to be used for encryption throughout the app:
+
+```bash
+./vendor/bin/sail artisan key:generate
+```
+
+**Note**: If importing a database backup, edit the `APP_KEY` in the `.env` file to match the same key used as when the backup was created.
+
+## Step 5: Database Migrations and Seeders
 
 For database initialization with sample data, apply migrations and seeders:
 
@@ -94,7 +104,7 @@ For database initialization with sample data, apply migrations and seeders:
 **Caution**: This operation will reset your database and seed it with default data. Exercise caution in production
 settings.
 
-## Step 5: Database Preparation
+## Step 6: Database Preparation
 
 ### Initial Database Loading
 
@@ -112,7 +122,7 @@ To import your database dump into MySQL within the Docker environment, use:
 **Note**: For better compatibility, ensure the APP_KEY value in the `.env` file matches the one your deployment
 environment.
 
-## Step 6: NPM Dependency Management
+## Step 7: NPM Dependency Management
 
 Within the Docker environment, manage Node.js dependencies and compile assets:
 
@@ -127,7 +137,7 @@ For refreshing the Node.js environment, if necessary:
 ./vendor/bin/sail rm -rf node_modules && bun pm cache rm && bun install && bun run build
 ```
 
-## Step 7: Application Cache Configuration
+## Step 8: Application Cache Configuration
 
 Optimize the application's performance by setting up the cache:
 
@@ -135,7 +145,7 @@ Optimize the application's performance by setting up the cache:
 sail artisan set:all_cache
 ```
 
-## Step 8: Environment Restart
+## Step 9: Environment Restart
 
 To apply new configurations or simply restart the environment, toggle the Docker environment down and up:
 
