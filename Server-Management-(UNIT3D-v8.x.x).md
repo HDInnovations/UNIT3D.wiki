@@ -23,7 +23,7 @@ sudo find /var/www/html -type f -exec chmod 664 {} \;
 sudo find /var/www/html -type d -exec chmod 775 {} \;
 sudo chgrp -R www-data storage bootstrap/cache
 sudo chmod -R ug+rwx storage bootstrap/cache
-rm -rf node_modules && bun install && bun run build
+sudo rm -rf node_modules && bun install && bun run build
 ```
 
 ### When code is changed
