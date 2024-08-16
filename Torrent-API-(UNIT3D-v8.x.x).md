@@ -81,6 +81,7 @@ Parameters:
 | `stream`           | bool   | Is the torrent's content stream-optimised?
 | `sd`               | bool   | Is the torrent's content standard definition?
 | `personal_release` | bool   | Is the torrent's content created by the uploader?
+| `mod_queue_opt_in` | bool   | Should the torrent be sent to mod queue?
 | `internal`*        | bool   | Is the torrent an internal release?
 | `refundable`*      | bool   | Is the torrent refundable?
 | `featured`*        | bool   | Should the torrent be featured on the front page?
