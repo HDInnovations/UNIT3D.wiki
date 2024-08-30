@@ -6,7 +6,7 @@ UNIT3D is offering a new `{JSON:API}`. If you haven't already head over to your 
 
 ### Torrent Auto Uploaders
 
-- [L4G's Upload Assistant](https://github.com/L4GSP1KE/Upload-Assistant) — a simple tool to take the work out of uploading
+- [L4G's Upload Assistant](https://github.com/Audionut/Upload-Assistant) — a simple tool to take the work out of uploading
 - [GG Bot Upload Assistant](https://gitlab.com/NoobMaster669/gg-bot-upload-assistant) — a torrent auto uploader to take the manual work out of uploading
 
 ## API Authentication
