@@ -84,7 +84,6 @@ sudo nano /var/www/html/.env
 Add:
 
 ```plaintext
-SCOUT_DRIVER=meilisearch
 MEILISEARCH_HOST=http://127.0.0.1:7700
 MEILISEARCH_KEY=your_16_byte_master_key
 ```
