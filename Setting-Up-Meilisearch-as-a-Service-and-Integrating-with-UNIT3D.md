@@ -65,7 +65,6 @@ WantedBy=multi-user.target
 ```
 
 ```bash
-sudo systemctl daemon-reload
 sudo systemctl enable meilisearch
 sudo systemctl start meilisearch
 sudo systemctl status meilisearch
