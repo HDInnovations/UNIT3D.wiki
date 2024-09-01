@@ -2,18 +2,14 @@
 
 ## 1. Install and Configure Meilisearch
 
-### 1.1 Install Meilisearch
-
-1. Install the latest version of Meilisearch:
+1. **Install Meilisearch:**
 
     ```sh
     curl -L https://install.meilisearch.com | sh
     sudo mv ./meilisearch /usr/local/bin/
     ```
 
-### 1.2 Set Up Directories
-
-1. Create the necessary directories:
+2. **Set Up Directories:**
 
     ```sh
     sudo mkdir -p /var/lib/meilisearch/data /var/lib/meilisearch/dumps /var/lib/meilisearch/snapshots
@@ -21,23 +17,24 @@
     sudo chmod -R 750 /var/lib/meilisearch
     ```
 
-### 1.3 Generate Master Key
+3. **Generate and Record a Master Key:**
 
-1. Generate a 16-byte master key:
+    Generate a 16-byte master key:
 
     ```sh
     openssl rand -hex 16
     ```
 
-### 1.4 Configure Meilisearch
+    Record this key, as it will be used in the configuration file.
 
-1. Download the default configuration file:
+4. **Configure Meilisearch:**
 
     ```sh
     sudo curl https://raw.githubusercontent.com/meilisearch/meilisearch/latest/config.toml -o /etc/meilisearch.toml
+    sudo nano /etc/meilisearch.toml
     ```
 
-2. Update the following in `/etc/meilisearch.toml`:
+    Update the following in `/etc/meilisearch.toml`:
 
     ```toml
     env = "production"
@@ -47,15 +44,13 @@
     snapshot_dir = "/var/lib/meilisearch/snapshots"
     ```
 
-### 1.5 Create and Enable Service
-
-1. Create the systemd service file:
+5. **Create and Enable Service:**
 
     ```sh
     sudo nano /etc/systemd/system/meilisearch.service
     ```
 
-    Add:
+    Add the following:
 
     ```ini
     [Unit]
@@ -74,7 +69,7 @@
     WantedBy=multi-user.target
     ```
 
-2. Enable and start the service:
+    Enable and start the service:
 
     ```sh
     sudo systemctl enable meilisearch
@@ -84,15 +79,13 @@
 
 ## 2. Configure UNIT3D for Meilisearch
 
-### 2.1 Update `.env`
-
-1. Edit the UNIT3D `.env` file:
+1. **Update `.env`:**
 
     ```sh
     sudo nano /var/www/html/.env
     ```
 
-2. Add the following:
+    Add the following:
 
     ```env
     SCOUT_DRIVER=meilisearch
@@ -100,9 +93,7 @@
     MEILISEARCH_KEY=your_16_byte_master_key
     ```
 
-### 2.2 Clear Configuration and Restart Services
-
-1. Clear the UNIT3D configuration cache and restart services:
+2. **Clear Configuration and Restart Services:**
 
     ```sh
     sudo php artisan set:all_cache
@@ -112,19 +103,19 @@
 
 ## 3. Maintenance
 
-### 3.1 Reloading Data and Syncing Indexes
+1. **Reload Data and Sync Indexes:**
 
-1. **Reload Data:** Whenever Meilisearch is upgraded (e.g., from 1.9 to 1.10) or during the initial setup, the database must be reloaded:
+    - **Reload Data:** Whenever Meilisearch is upgraded or during the initial setup, the database must be reloaded:
 
-    ```sh
-    sudo php artisan scout:import "App\Models\Torrent"
-    ```
+        ```sh
+        sudo php artisan scout:import "App\Models\Torrent"
+        ```
 
-2. **Sync Index Settings:** After UNIT3D updates, particularly when new columns are added to the index or filtering on additional fields is required, sync the index settings to ensure they are up to date:
+    - **Sync Index Settings:** After UNIT3D updates, sync the index settings to ensure they are up to date:
 
-    ```sh
-    sudo php artisan scout:sync-index-settings
-    ```
+        ```sh
+        sudo php artisan scout:sync-index-settings
+        ```
 
 ## See Also
 
