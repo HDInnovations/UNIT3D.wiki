@@ -120,13 +120,13 @@ To create a tarball that includes only the modified source code and excludes sen
     ```markdown
     ## Open Source
 
-    We comply with the GNU Affero General Public License (AGPL) by sharing our modified source code. You can download the latest version of our source code below.
+    We comply with the UNIT3D's GNU Affero General Public License (AGPL) by sharing our modified source code. You can download the latest version of our source code below.
 
     - **[Download Latest Source Code](https://yourdomain.tld/public/UNIT3D_Source_LATEST.tar.gz)**
 
     ### License Information
 
-    Our site runs on a modified version of [UNIT3D](https://github.com/HDInnovations/UNIT3D-Community-Edition). For more details on the license, visit the [GNU AGPL License](https://www.gnu.org/licenses/agpl-3.0.html).
+    Our site runs on a modified version of [UNIT3D](https://github.com/HDInnovations/UNIT3D-Community-Edition). For more details on the license, visit the [GNU AGPL License](https://github.com/HDInnovations/UNIT3D-Community-Edition/blob/master/LICENSE).
     ```
 
 3. **Manually update this page whenever you update your site:**
