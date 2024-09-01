@@ -3,7 +3,8 @@ _A guide by EkoNesLeg_
 
 This guide outlines the steps to set up UNIT3D using Laravel Sail on Arch Linux. While the guide highlights the use of Arch Linux, the instructions can be adapted to other environments.
 
-**Warning**: This guide is intended for local development environments only and is not suitable for production deployment.
+> [!IMPORTANT]
+> This guide is intended for local development environments only and is not suitable for production deployment.
 
 ## Modifying `.env` and Secure Headers for Non-HTTPS Instances
 
