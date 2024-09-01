@@ -122,7 +122,7 @@ To create a tarball that includes only the modified source code and excludes sen
 
     We comply with the UNIT3D's GNU Affero General Public License (AGPL) by sharing our modified source code. You can download the latest version of our source code below.
 
-    - **[Download Latest Source Code](https://yourdomain.tld/public/UNIT3D_Source_LATEST.tar.gz)**
+    - **[Download Latest Source Code](https://yourdomain.tld/UNIT3D_Source_LATEST.tar.gz)**
 
     ### License Information
 
