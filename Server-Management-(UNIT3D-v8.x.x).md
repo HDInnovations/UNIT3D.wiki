@@ -88,5 +88,5 @@ bun run build
 
 ## 5. Meilisearch Maintenance
 
-Refer [Setting Up Meilisearch as a Service and Integrating with UNIT3D](https://github.com/HDInnovations/UNIT3D-Community-Edition/wiki/Setting-Up-Meilisearch-as-a-Service-and-Integrating-with-UNIT3D), specifically the [maintenance](https://github.com/HDInnovations/UNIT3D-Community-Edition/wiki/Setting-Up-Meilisearch-as-a-Service-and-Integrating-with-UNIT3D#3-maintenance) section, for managing upgrades and syncing indexes.
+Refer [Meilisearch setup for UNIT3D](https://github.com/HDInnovations/UNIT3D-Community-Edition/wiki/Meilisearch-Setup-for-UNIT3D), specifically the [maintenance](https://github.com/HDInnovations/UNIT3D-Community-Edition/wiki/Meilisearch-Setup-for-UNIT3D#3-maintenance) section, for managing upgrades and syncing indexes.
 
