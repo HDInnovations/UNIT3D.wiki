@@ -4,14 +4,14 @@
 
 ### 1.1 Install Meilisearch
 
-```bash
+```sh
 curl -L https://install.meilisearch.com | sh
 sudo mv ./meilisearch /usr/local/bin/
 ```
 
 ### 1.2 Set Up Directories
 
-```bash
+```sh
 sudo mkdir -p /var/lib/meilisearch/data /var/lib/meilisearch/dumps /var/lib/meilisearch/snapshots
 sudo chown -R ubuntu:ubuntu /var/lib/meilisearch
 sudo chmod -R 750 /var/lib/meilisearch
@@ -19,13 +19,13 @@ sudo chmod -R 750 /var/lib/meilisearch
 
 ### 1.3 Generate Master Key
 
-```bash
+```sh
 openssl rand -hex 16
 ```
 
 ### 1.4 Configure Meilisearch
 
-```bash
+```sh
 sudo curl https://raw.githubusercontent.com/meilisearch/meilisearch/latest/config.toml -o /etc/meilisearch.toml
 sudo nano /etc/meilisearch.toml
 ```
@@ -42,7 +42,7 @@ snapshot_dir = "/var/lib/meilisearch/snapshots"
 
 ### 1.5 Create and Enable Service
 
-```bash
+```sh
 sudo nano /etc/systemd/system/meilisearch.service
 ```
 
@@ -65,25 +65,23 @@ Restart=on-failure
 WantedBy=multi-user.target
 ```
 
-```bash
+```sh
 sudo systemctl enable meilisearch
 sudo systemctl start meilisearch
 sudo systemctl status meilisearch
 ```
 
----
-
-## 2. Configure Laravel for Meilisearch
+## 2. Configure UNIT3D for Meilisearch
 
 ### 2.1 Update `.env`
 
-```bash
+```sh
 sudo nano /var/www/html/.env
 ```
 
 Add:
 
-```plaintext
+```env
 SCOUT_DRIVER=meilisearch
 MEILISEARCH_HOST=http://127.0.0.1:7700
 MEILISEARCH_KEY=your_16_byte_master_key
@@ -91,33 +89,27 @@ MEILISEARCH_KEY=your_16_byte_master_key
 
 ### 2.2 Clear Configuration and Restart Services
 
-```bash
+```sh
 sudo php artisan set:all_cache
 sudo systemctl restart php8.3-fpm
 sudo php artisan queue:restart
 ```
 
----
-
 ## 3. Configure Meilisearch Indexes
 
 ### 3.1 Sync Index Settings
 
-```bash
+```sh
 sudo php artisan scout:sync-index-settings
 ```
-
----
 
 ## 4. Import Data into Meilisearch
 
 ### 4.1 Import Models
 
-```bash
+```sh
 sudo php artisan scout:import "App\Models\Torrent"
 ```
-
----
 
 ## See Also
 
