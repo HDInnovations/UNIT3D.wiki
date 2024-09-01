@@ -6,7 +6,7 @@ As part of complying with the [GNU Affero General Public License (AGPL)](https:/
 
 ### 2.1 Exclude Sensitive Files
 
-To create a tarball that includes only the modified source code and excludes sensitive files like configuration data, you can take advantage of the existing `.gitignore`` files in your UNIT3D deployment. Here’s how:
+To create a tarball that includes only the modified source code and excludes sensitive files like configuration data, you can take advantage of the existing `.gitignore` file in your UNIT3D deployment. Here’s how:
 
 1. **Reference `.gitignore` for Exclusions:**
 
