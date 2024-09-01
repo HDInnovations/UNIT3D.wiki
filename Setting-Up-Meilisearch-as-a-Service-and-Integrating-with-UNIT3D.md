@@ -1,4 +1,3 @@
-
 ## 1. Install and Configure Meilisearch
 
 ### 1.1 Install Meilisearch
@@ -72,7 +71,7 @@ sudo systemctl status meilisearch
 
 ---
 
-## 2. Configure UNIT3D for Meilisearch
+## 2. Configure Laravel for Meilisearch
 
 ### 2.1 Update `.env`
 
@@ -83,29 +82,24 @@ sudo nano /var/www/html/.env
 Add:
 
 ```plaintext
+SCOUT_DRIVER=meilisearch
 MEILISEARCH_HOST=http://127.0.0.1:7700
 MEILISEARCH_KEY=your_16_byte_master_key
 ```
 
-### 2.2 Clear Configuration Cache
+### 2.2 Clear Configuration and Restart Services
 
 ```bash
-sudo php artisan config:cache
-```
-
----
-
-## 3. Restart Laravel Queues
-
-```bash
+sudo php artisan set:all_cache
+sudo systemctl restart php8.3-fpm
 sudo php artisan queue:restart
 ```
 
 ---
 
-## 4. Configure Meilisearch Indexes
+## 3. Configure Meilisearch Indexes
 
-### 4.1 Sync Index Settings
+### 3.1 Sync Index Settings
 
 ```bash
 sudo php artisan scout:sync-index-settings
@@ -113,9 +107,9 @@ sudo php artisan scout:sync-index-settings
 
 ---
 
-## 5. Import Data into Meilisearch
+## 4. Import Data into Meilisearch
 
-### 5.1 Import Models
+### 4.1 Import Models
 
 ```bash
 sudo php artisan scout:import "App\Models\Torrent"
