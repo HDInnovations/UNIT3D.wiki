@@ -1,7 +1,7 @@
-# UNIT3D v8.x.x on Arch Linux with Laravel Sail and PhpStorm
+# UNIT3D v8.x.x on Arch Linux with Laravel Sail
 _A guide by EkoNesLeg_
 
-This guide outlines the steps to set up UNIT3D using Laravel Sail on Arch Linux. While the guide highlights the use of Arch Linux and PhpStorm, the instructions can be adapted to other environments.
+This guide outlines the steps to set up UNIT3D using Laravel Sail on Arch Linux. While the guide highlights the use of Arch Linux, the instructions can be adapted to other environments.
 
 **Warning**: This guide is intended for local development environments only and is not suitable for production deployment.
 
