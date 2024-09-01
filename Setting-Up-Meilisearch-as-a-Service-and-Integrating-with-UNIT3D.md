@@ -1,3 +1,5 @@
+**Note:** This guide assumes you are using a `sudo` user named `ubuntu`.
+
 ## 1. Install and Configure Meilisearch
 
 ### 1.1 Install Meilisearch
