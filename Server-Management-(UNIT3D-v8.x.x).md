@@ -4,17 +4,17 @@
 > - You have one `root` user and one regular user with sudo privileges on the dedicated server.
 > - The regular user with sudo privileges is assumed to have the username `ubuntu`.
 > - The project root directory is located at `/var/www/html`.
-> - All commands are ran from the project root directory.
+> - All commands are run from the project root directory.
 
-### Elevated shell
+## 1. Elevated Shell
 
-All SSH and SFTP must be done with the non-root user and use `sudo` on any commands run. Do not use the `root` user.
+All SSH and SFTP operations should be conducted using the non-root user. Use `sudo` for any commands that require elevated privileges. Do not use the `root` user directly.
 
-### File permissions
+## 2. File Permissions
 
-Everything in `/var/www/html` must be `www-data:www-data` besides `node_modules` which must be `root:root`.
+Ensure that everything in `/var/www/html` is owned by `www-data:www-data`, except for `node_modules`, which should be owned by `root:root`.
 
-This is achieved and setup with:
+Set up these permissions with the following commands:
 
 ```sh
 sudo usermod -a -G www-data ubuntu
@@ -26,39 +26,67 @@ sudo chmod -R ug+rwx storage bootstrap/cache
 sudo rm -rf node_modules && sudo bun install && sudo bun run build
 ```
 
-### When code is changed
+## 3. Handling Code Changes
 
-#### PHP
+### PHP Changes
 
-If PHP changes are made, all that's needed is:
+If any PHP files are modified, run the following commands to clear the cache, restart the PHP-FPM service, and restart the Laravel queues:
 
 ```sh
 sudo php artisan set:all_cache && sudo systemctl restart php8.3-fpm && sudo php artisan queue:restart
 ```
 
-#### Static Assets (SCSS, JS)
+### Static Assets (SCSS, JS)
 
-If SCSS or JS changes are made, all that's needed is:
+If you make changes to SCSS or JavaScript files, rebuild the static assets using:
 
 ```sh
 bun run build
 ```
 
-### When the domain is changed
+## 4. Changing the Domain
 
-```sh
-# Update the domain in environment variables: `APP_URL` and `MIX_ECHO_ADDRESS`
-sudo nano ./.env
+1. **Update the Environment Variables:**
 
-# Refresh the TLS certificate:
-certbot --redirect --nginx -n --agree-tos --email=sysop@yourdomain.tld -d yourdomain.tld -d www.yourdomain.tld --rsa-key-size 2048
+   Modify the domain in the `APP_URL` and `MIX_ECHO_ADDRESS` variables within the `.env` file:
 
-# Update all the domains listed in the websocket configuration to the new domain
-sudo nano ./laravel-echo-server.json
+    ```sh
+    sudo nano ./.env
+    ```
 
-# Restart the chatbox server
-sudo supervisorctl reload
+2. **Refresh the TLS Certificate:**
 
-# Compile static assets
-bun run build
-```
+   Use `certbot` to refresh the TLS certificate:
+
+    ```sh
+    certbot --redirect --nginx -n --agree-tos --email=sysop@yourdomain.tld -d yourdomain.tld -d www.yourdomain.tld --rsa-key-size 2048
+    ```
+
+3. **Update the WebSocket Configuration:**
+
+   Update all domains listed in the WebSocket configuration to reflect the new domain:
+
+    ```sh
+    sudo nano ./laravel-echo-server.json
+    ```
+
+4. **Restart the Chatbox Server:**
+
+   Reload the Supervisor configuration to apply changes:
+
+    ```sh
+    sudo supervisorctl reload
+    ```
+
+5. **Compile Static Assets:**
+
+   Rebuild the static assets:
+
+    ```sh
+    bun run build
+    ```
+
+## 5. Meilisearch Maintenance
+
+Refer [Setting Up Meilisearch as a Service and Integrating with UNIT3D](https://github.com/HDInnovations/UNIT3D-Community-Edition/wiki/Setting-Up-Meilisearch-as-a-Service-and-Integrating-with-UNIT3D), specifically the [maintenance](https://github.com/HDInnovations/UNIT3D-Community-Edition/wiki/Setting-Up-Meilisearch-as-a-Service-and-Integrating-with-UNIT3D#3-maintenance) section, for managing upgrades and syncing indexes.
+
