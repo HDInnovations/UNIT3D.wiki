@@ -1,20 +1,17 @@
 # UNIT3D v8.x.x on Arch Linux with Laravel Sail and PhpStorm
 _A guide by EkoNesLeg_
 
-This guide is designed for setting up UNIT3D, a Laravel application, leveraging Laravel Sail on Arch
-Linux. The guide emphasises using Arch Linux as the OS and PhpStorm as the IDE, but the
-instructions are adaptable to other environments.
+This guide outlines the steps to set up UNIT3D using Laravel Sail on Arch Linux. While the guide highlights the use of Arch Linux and PhpStorm, the instructions can be adapted to other environments.
 
-**Warning**: This setup guide is intended for local development environments only and is not suitable for production
-deployment.
+**Warning**: This guide is intended for local development environments only and is not suitable for production deployment.
 
-## Modifying .env and Secure Headers for Non-HTTPS Instances
+## Modifying `.env` and Secure Headers for Non-HTTPS Instances
 
-For local development, it's common to use HTTP instead of HTTPS. To prevent mixed content issues, follow these steps:
+For local development, HTTP is commonly used instead of HTTPS. To prevent mixed content issues, adjust your `.env` file as follows:
 
-1.  **Modify the `.env` Config:**
-    -   Open your `.env` file located in the root directory of your UNIT3D project.
-    -   Add/modify the following environment variables.
+1. **Modify the `.env` Config:**
+    - Open your `.env` file in the root directory of your UNIT3D project.
+    - Add or modify the following environment variables:
 
         ```dotenv
         DB_USERNAME=unit3d          # The username can be anything except `root`
@@ -25,113 +22,111 @@ For local development, it's common to use HTTP instead of HTTPS. To prevent mixe
 
 ## Prerequisites
 
-
-Before beginning, you must have Docker and Docker Compose installed. These tools are
-fundamental for establishing and managing the Dockerized development environment facilitated by Laravel Sail.
+Ensure Docker and Docker Compose are installed, as they are required for managing the Dockerized development environment provided by Laravel Sail.
 
 ### Installing Docker and Docker Compose
 
-[Install Docker](https://wiki.archlinux.org/title/Docker) and [Docker Compose](https://archlinux.org/packages/extra/x86_64/docker-compose/):
+Refer to the [Arch Linux Docker documentation](https://wiki.archlinux.org/title/Docker) and install the necessary packages:
 
-```bash
+```sh
 sudo pacman -S docker docker-compose
 ```
 
 ## Step 1: Clone the Repository
 
-Firstly, clone the UNIT3D repository to your local environment. Move to your chosen workspace directory:
+Clone the UNIT3D repository to your local environment:
 
-```bash
-cd ~/PhpstormProjects
-```
+1. Navigate to your chosen workspace directory:
 
-Then, clone the repository with the following command:
+    ```sh
+    cd ~/PhpstormProjects
+    ```
 
-```bash
-git clone git@github.com:HDInnovations/UNIT3D-Community-Edition.git
-```
+2. Clone the repository:
 
-## Step 2: Docker Environment Initialization
+    ```sh
+    git clone git@github.com:HDInnovations/UNIT3D-Community-Edition.git
+    ```
 
-Switch to the project's root directory:
+## Step 2: Composer Dependency Installation
 
+1. **Change to the project’s root directory:**
 
+    ```sh
+    cd ~/PhpstormProjects/UNIT3D-Community-Edition
+    ```
 
-```bash
-cd ~/PhpstormProjects/UNIT3D-Community-Edition
-```
+2. **Install Composer dependencies:**
 
-### Switch to Branch 8.x.x
+    Run the following command to install the PHP dependencies:
 
-Before starting Docker, switch to the `8.x.x` branch:
+    ```sh
+    composer install
+    ```
 
-```bash
-git checkout 8.x.x
-```
+## Step 3: Docker Environment Initialization
 
-Initialize the Docker environment using Laravel Sail:
+1. **Switch to Branch 8.x.x:**
 
-```bash
-./vendor/bin/sail up -d
-```
+    Before starting Docker, switch to the `8.x.x` branch:
 
-## Step 3: Composer Dependency Installation
+    ```sh
+    git checkout 8.x.x
+    ```
 
-Verify Composer's presence on your system. Within the project folder, install PHP dependencies:
+2. **Start the Docker environment using Laravel Sail:**
 
-```bash
-./vendor/bin/sail composer install
-```
+    ```sh
+    ./vendor/bin/sail up -d
+    ```
 
 ## Step 4: App Key Generation
 
-Generate a new `APP_KEY` in the `.env` file to be used for encryption throughout the app:
+Generate a new `APP_KEY` in the `.env` file for encryption:
 
 ```bash
 ./vendor/bin/sail artisan key:generate
 ```
 
-**Note**: If importing a database backup, edit the `APP_KEY` in the `.env` file to match the same key used as when the backup was created.
+**Note**: If you are importing a database backup, make sure to set the `APP_KEY` in the `.env` file to match the key used when the backup was created.
 
 ## Step 5: Database Migrations and Seeders
 
-For database initialization with sample data, apply migrations and seeders:
+Initialize your database with sample data by running migrations and seeders:
 
 ```bash
 ./vendor/bin/sail artisan migrate:fresh --seed
 ```
 
-**Caution**: This operation will reset your database and seed it with default data. Exercise caution in production
-settings.
+> [!IMPORTANT]
+> This operation resets your database and seeds it with default data. Avoid running this in a production environment.
 
 ## Step 6: Database Preparation
 
 ### Initial Database Loading
 
-Prepare your database with the initial schema and data. Ensure you have a database dump file,
-e.g., `prod-site-backup.sql`.
+Prepare your database with the initial schema and data. Make sure you have a database dump file, such as `prod-site-backup.sql`.
 
 ### MySQL Data Importation
 
-To import your database dump into MySQL within the Docker environment, use:
+Import your database dump into MySQL within the Docker environment:
 
 ```bash
 ./vendor/bin/sail mysql -u root -p unit3d < prod-site-backup.sql
 ```
 
-**Note**: For better compatibility, ensure the APP_KEY value in the `.env` file matches the one your deployment
-environment.
+**Note**: Ensure that the `APP_KEY` in the `.env` file matches the key used in your deployment environment for compatibility.
 
 ## Step 7: NPM Dependency Management
 
-Within the Docker environment, manage Node.js dependencies and compile assets:
+Manage Node.js dependencies and compile assets within the Docker environment:
 
 ```bash
 ./vendor/bin/sail bun install
 ./vendor/bin/sail bun run build
 ```
 
-For refreshing the Node.js environment, if necessary:
+If needed, refresh the Node.js environment:
 
 ```bash
 ./vendor/bin/sail rm -rf node_modules && bun pm cache rm && bun install && bun run build
@@ -142,25 +137,24 @@ For refreshing the Node.js environment, if necessary:
 Optimize the application's performance by setting up the cache:
 
 ```bash
-sail artisan set:all_cache
+./vendor/bin/sail artisan set:all_cache
 ```
 
 ## Step 9: Environment Restart
 
-To apply new configurations or simply restart the environment, toggle the Docker environment down and up:
+Apply new configurations or restart the environment by toggling the Docker environment:
 
 ```bash
-./vendor/bin/sail restart && ./vendor/bin/sail artisan cache:optimize
+./vendor/bin/sail restart && ./vendor/bin/sail artisan queue:restart
 ```
 
 ## Additional Notes
 
-- **Permissions**: Exercise caution with `sudo` to avoid permission conflicts, particularly for Docker commands
-  requiring elevated access.
+- **Permissions**: Use `sudo` cautiously to avoid permission conflicts, particularly with Docker commands that require elevated access.
 
 ### Appendix: Sail Commands for UNIT3D
 
-This section outlines commands for managing and interacting with UNIT3D using Laravel Sail.
+This section provides a reference for managing and interacting with UNIT3D using Laravel Sail.
 
 #### Docker Management
 
@@ -180,7 +174,7 @@ This section outlines commands for managing and interacting with UNIT3D using La
   ```bash
   ./vendor/bin/sail restart
   ```
-  Applies changes by restarting Docker environment.
+  Applies changes by restarting the Docker environment.
 
 #### Dependency Management
 
@@ -208,13 +202,13 @@ This section outlines commands for managing and interacting with UNIT3D using La
   ```bash
   ./vendor/bin/sail artisan db:seed
   ```
-  Seeds database with predefined data.
+  Seeds the database with predefined data.
 
 - **Refresh Database**:
   ```bash
   ./vendor/bin/sail artisan migrate:fresh --seed
   ```
-  Resets and seeds database.
+  Resets and seeds the database.
 
 - **Cache Configurations**:
   ```bash
@@ -260,8 +254,8 @@ This section outlines commands for managing and interacting with UNIT3D using La
   ```
   Displays Docker container logs.
 
-- **PHPUnit (PEST) Tests**:
+- **Run PHPUnit (PEST) Tests**:
   ```bash
   ./vendor/bin/sail artisan test
   ```
-  Runs PEST tests for application.
+  Runs PEST tests for the application.
