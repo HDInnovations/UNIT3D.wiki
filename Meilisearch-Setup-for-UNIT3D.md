@@ -105,16 +105,16 @@
 
 1. **Reload Data and Sync Indexes:**
 
-    - **Reload Data:** Whenever Meilisearch is upgraded or during the initial setup, the database must be reloaded:
-
-        ```sh
-        sudo php artisan scout:import "App\Models\Torrent"
-        ```
-
     - **Sync Index Settings:** After UNIT3D updates, sync the index settings to ensure they are up to date:
 
         ```sh
         sudo php artisan scout:sync-index-settings
+        ```
+
+    - **Reload Data:** Whenever Meilisearch is upgraded or during the initial setup, the database must be reloaded:
+
+        ```sh
+        sudo php artisan scout:import "App\Models\Torrent"
         ```
 
 ## See Also
