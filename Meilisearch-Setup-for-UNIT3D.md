@@ -7,6 +7,7 @@
     ```sh
     curl -L https://install.meilisearch.com | sh
     sudo mv ./meilisearch /usr/local/bin/
+    sudo mv chmod +x /usr/local/bin/meilisearch
     ```
 
 2. **Set Up Directories:**
