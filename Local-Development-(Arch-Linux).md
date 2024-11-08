@@ -15,8 +15,10 @@ For local development, HTTP is commonly used instead of HTTPS. To prevent mixed 
     - Add or modify the following environment variables:
 
         ```dotenv
+        DB_HOST=mysql               # Match the container name in the compose file
         DB_USERNAME=unit3d          # The username can be anything except `root`
         SESSION_SECURE_COOKIE=false # Disables secure cookies
+        REDIS_HOST=redis            # Match the container name in the compose file
         CSP_ENABLED=false           # Disables Content Security Policy
         HSTS_ENABLED=false          # Disables Strict Transport Security
         ```
