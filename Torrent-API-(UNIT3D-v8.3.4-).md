@@ -81,7 +81,6 @@ Parameters:
 | `stream`           | bool   | Is the torrent's content stream-optimised?
 | `sd`               | bool   | Is the torrent's content standard definition?
 | `personal_release` | bool   | Is the torrent's content created by the uploader?
-| `mod_queue_opt_in` | bool   | Should the torrent be sent to mod queue?
 | `internal`*        | bool   | Is the torrent an internal release?
 | `refundable`*      | bool   | Is the torrent refundable?
 | `featured`*        | bool   | Should the torrent be featured on the front page?
@@ -162,4 +161,18 @@ Example:
 
 ```
 https://unit3d.site/api/torrents/filter?tmdbId=475557&categories[]=1&api_token=YOURTOKENHERE
+```
+
+### Personal Account Info
+
+Endpoint: GET `/api/user`
+
+Response:
+```json
+{"username":"UNIT3D","group":"Owner","uploaded":"50 GiB","downloaded":"1 GiB","ratio":"50","buffer":"124 GiB","seeding":0,"leeching":0,"seedbonus":"0.00","hit_and_runs":0}
+```
+
+Example:
+```
+https://unit3d.site/api/user?api_token=YOURTOKENHERE
 ```
