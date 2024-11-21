@@ -5,7 +5,7 @@
 1. **Install Meilisearch:**
 
     ```sh
-    curl -L https://install.meilisearch.com | sh
+    sudo curl -L https://install.meilisearch.com | sudo sh
     sudo mv ./meilisearch /usr/local/bin/
     sudo chmod +x /usr/local/bin/meilisearch
     ```
