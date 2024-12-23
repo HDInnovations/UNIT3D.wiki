@@ -35,6 +35,7 @@ To create a tarball that includes only the modified source code and excludes sen
    *.gz
    *.lock
    UNIT3D-Announce
+   unit3d-announce
    laravel-echo-server.json
    config
    .DS_Store
